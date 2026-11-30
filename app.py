@@ -378,95 +378,6 @@ HEALTH_UI_CSS = """
             background: var(--blue-hover);
         }
 
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 14px;
-            margin-bottom: 20px;
-        }
-
-        .card {
-            padding: 18px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            background: #ffffff;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-        }
-
-        .card-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .card-label {
-            color: var(--text-muted);
-            font-size: 11px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .card-value {
-            margin-top: 10px;
-            font-size: 20px;
-            font-weight: 700;
-            color: var(--text-primary);
-            overflow-wrap: anywhere;
-        }
-
-        .card-value.positive {
-            color: var(--green);
-        }
-
-        .card-foot {
-            margin-top: 8px;
-            color: var(--text-muted);
-            font-size: 11px;
-            line-height: 1.5;
-        }
-
-        .card-foot a {
-            color: var(--blue);
-            text-decoration: none;
-        }
-
-        .card-foot a:hover {
-            text-decoration: underline;
-        }
-
-        .code-link {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            color: var(--blue);
-            background: #eff6ff;
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-size: 15px;
-            border: 1px solid #bfdbfe;
-            text-decoration: none;
-        }
-
-        .notice-card {
-            padding: 16px 18px;
-            border: 1px solid #bfdbfe;
-            border-radius: 8px;
-            background: #eff6ff;
-            margin-bottom: 20px;
-        }
-
-        .notice-title {
-            font-weight: 600;
-            font-size: 13px;
-            color: #1e40af;
-            margin-bottom: 4px;
-        }
-
-        .notice-body {
-            color: #1e3a8a;
-            font-size: 12px;
-            line-height: 1.5;
-        }
-
         .section-header {
             margin: 20px 0 10px;
         }
@@ -514,52 +425,6 @@ HEALTH_UI_CSS = """
             font-size: 11px;
             margin-top: 2px;
         }
-
-        .diagnostic-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
-            padding: 16px;
-        }
-
-        .diag-item {
-            padding: 10px 14px;
-            background: #f8fafc;
-            border-radius: 6px;
-            border: 1px solid var(--border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .diag-label {
-            color: var(--text-muted);
-            font-size: 11px;
-            text-transform: uppercase;
-            font-weight: 600;
-        }
-
-        .diag-value {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--text-primary);
-        }
-
-        @media (max-width: 900px) {
-            .stats-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
-        @media (max-width: 600px) {
-            .stats-grid {
-                grid-template-columns: 1fr;
-            }
-            .diagnostic-grid {
-                grid-template-columns: 1fr;
-            }
-        }
 """
 
 
@@ -589,63 +454,6 @@ HEALTH_UI_TEMPLATE = """
             <a href="/status" class="nav-btn">Refresh Status</a>
         </div>
     </section>
-
-    <!-- Stats Grid -->
-    <section class="stats-grid">
-        <div class="card">
-            <div class="card-top">
-                <span class="card-label">Application Status</span>
-            </div>
-            <div class="card-value {% if app_healthy %}positive{% endif %}">
-                {% if app_healthy %}Healthy{% else %}Unhealthy{% endif %}
-            </div>
-            <div class="card-foot">
-                Verified live check: HTTP 200 ({{ check_duration_ms }} ms)
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="card-top">
-                <span class="card-label">Current Version</span>
-            </div>
-            <div class="card-value">v{{ app_version }}</div>
-            <div class="card-foot">
-                Application: {{ app_name }}
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="card-top">
-                <span class="card-label">Health-Check Endpoint</span>
-            </div>
-            <div class="card-value">
-                <a href="/health" class="code-link">/health</a>
-            </div>
-            <div class="card-foot">
-                <a href="/health">Open raw JSON response</a>
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="card-top">
-                <span class="card-label">Process Start Time</span>
-            </div>
-            <div class="card-value" style="font-size: 14px; font-weight: 600;">
-                {{ process_start_time }}
-            </div>
-            <div class="card-foot">
-                Last checked: {{ checked_at }}
-            </div>
-        </div>
-    </section>
-
-    <!-- Scope Distinction Notice -->
-    <div class="notice-card">
-        <div class="notice-title">Health Check Scope Notice</div>
-        <div class="notice-body">
-            This status section performs active, real-time verification of the Flask application process and its /health endpoint. Underlying host infrastructure (Docker container), cloud provider (AWS), and deployment pipelines (GitHub Actions) are external components that are not directly probed by this in-process health check and are marked as Unchecked below.
-        </div>
-    </div>
 
     <!-- Component Breakdown Section -->
     <div class="section-header">
@@ -677,7 +485,7 @@ HEALTH_UI_TEMPLATE = """
                         </td>
                         <td>
                             {% if app_healthy %}
-                            Responding normally to internal health probes. Process is active.
+                            Responding normally to internal health probes. Process start time: {{ process_start_time }}.
                             {% else %}
                             Health check failed: {{ check_error }}
                             {% endif %}
@@ -756,41 +564,6 @@ HEALTH_UI_TEMPLATE = """
                     </tr>
                 </tbody>
             </table>
-        </div>
-    </section>
-
-    <!-- Live Diagnostics Panel -->
-    <div class="section-header">
-        <h2 class="section-title">Live Diagnostic Details</h2>
-        <p class="section-sub">Telemetry generated during this request.</p>
-    </div>
-
-    <section class="panel">
-        <div class="diagnostic-grid">
-            <div class="diag-item">
-                <span class="diag-label">Probe Target</span>
-                <span class="diag-value"><a href="/health" style="color: var(--blue); text-decoration: none;">/health</a></span>
-            </div>
-            <div class="diag-item">
-                <span class="diag-label">HTTP Status Code</span>
-                <span class="diag-value" style="color: var(--green);">200 OK</span>
-            </div>
-            <div class="diag-item">
-                <span class="diag-label">Check Latency</span>
-                <span class="diag-value">{{ check_duration_ms }} ms</span>
-            </div>
-            <div class="diag-item">
-                <span class="diag-label">Timestamp (UTC)</span>
-                <span class="diag-value">{{ checked_at }}</span>
-            </div>
-            <div class="diag-item">
-                <span class="diag-label">Application Name</span>
-                <span class="diag-value">{{ app_name }}</span>
-            </div>
-            <div class="diag-item">
-                <span class="diag-label">Application Version</span>
-                <span class="diag-value">v{{ app_version }}</span>
-            </div>
         </div>
     </section>
 </div>
@@ -1482,6 +1255,11 @@ def dashboard():
                             <div class="environment-row">
                                 <span class="env-name">CI/CD</span>
                                 <span class="env-value">GitHub Actions</span>
+                            </div>
+
+                            <div class="environment-row">
+                                <span class="env-name">Process Start Time</span>
+                                <span class="env-value">__PROCESS_START_TIME__</span>
                             </div>
 
                             <div class="environment-row">
