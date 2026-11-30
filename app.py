@@ -234,7 +234,7 @@ def home():
     </head>
     <body>
         <main class="hero">
-            <div class="logo">⚡ AutoDeploy Platform</div>
+            <div class="logo">⚡ AutoDeploy Platform tr01</div>
             <h1>Welcome to AutoDeploy CI/CD Platform !</h1>
             <p>
                 Automated CI/CD, containerized deployments, health monitoring,
