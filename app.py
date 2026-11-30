@@ -417,13 +417,57 @@ HEALTH_UI_CSS = """
         .comp-name {
             font-weight: 600;
             color: var(--text-primary);
-            font-size: 13px;
+            font-size: 14px;
+            line-height: 1.4;
+            margin-bottom: 4px;
         }
 
         .comp-sub {
             color: var(--text-muted);
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 700px;
+            border-collapse: collapse;
+            background: #ffffff;
+        }
+
+        th, td {
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        th {
+            color: var(--text-muted);
+            background: #f8fafc;
             font-size: 11px;
-            margin-top: 2px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
         }
 """
 
@@ -658,40 +702,6 @@ STATUS_PAGE_TEMPLATE = """<!DOCTYPE html>
             overflow: hidden;
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
             margin-bottom: 20px;
-        }
-
-        .table-wrap {
-            overflow-x: auto;
-        }
-
-        table {
-            width: 100%;
-            min-width: 600px;
-            border-collapse: collapse;
-        }
-
-        th, td {
-            padding: 12px 16px;
-            text-align: left;
-            border-bottom: 1px solid var(--border);
-            font-size: 12px;
-        }
-
-        th {
-            color: var(--text-muted);
-            background: #f8fafc;
-            font-size: 11px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        td {
-            color: var(--text-secondary);
-        }
-
-        tbody tr:last-child td {
-            border-bottom: none;
         }
 
         __HEALTH_UI_CSS__
