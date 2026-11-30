@@ -74,18 +74,15 @@ def render_deployments(deployments, error=None):
     if error:
         return """
         <div class="empty">
-            <div class="empty-icon">⚠</div>
-            <strong>Deployment history unavailable, testing</strong>
+            <strong>Deployment history unavailable</strong>
             <br>
-            GitHub Actions data could not be loaded.
-            Please try again later.
+            GitHub Actions data could not be loaded. Please try again later.
         </div>
         """
 
     if not deployments:
         return """
         <div class="empty">
-            <div class="empty-icon">◷</div>
             <strong>No workflow runs found</strong>
             <br>
             Push a commit to GitHub to trigger your CI/CD workflow.
@@ -100,19 +97,24 @@ def render_deployments(deployments, error=None):
 
         if status == "in_progress" or status == "queued":
             label = "In progress" if status == "in_progress" else "Queued"
-            color = "#93c5fd"
+            color = "#1d4ed8"
+            bg = "#dbeafe"
         elif conclusion == "success":
             label = "Success"
-            color = "#86efac"
+            color = "#15803d"
+            bg = "#dcfce7"
         elif conclusion == "failure":
             label = "Failed"
-            color = "#fca5a5"
+            color = "#b91c1c"
+            bg = "#fee2e2"
         elif conclusion:
             label = conclusion.replace("_", " ").title()
-            color = "#c4b5fd"
+            color = "#4338ca"
+            bg = "#e0e7ff"
         else:
             label = status.replace("_", " ").title()
-            color = "#c4b5fd"
+            color = "#4338ca"
+            bg = "#e0e7ff"
 
         commit_message = escape(deployment["message"])
         branch = escape(deployment["branch"])
@@ -133,37 +135,37 @@ def render_deployments(deployments, error=None):
             timestamp = "Date unavailable"
 
         rows.append(f"""
-        <div style="padding: 18px 21px; border-bottom: 1px solid var(--border);">
+        <div style="padding: 16px 20px; border-bottom: 1px solid var(--border);">
             <div style="display:flex; justify-content:space-between;
                         align-items:flex-start; gap:12px; flex-wrap:wrap;">
                 <div style="min-width:0; flex:1;">
-                    <div style="font-size:13px; font-weight:700;
+                    <div style="font-size:13px; font-weight:600; color:var(--text-primary);
                                 overflow-wrap:anywhere;">
                         {workflow}
                     </div>
-                    <div style="color:var(--muted); font-size:11px;
-                                margin-top:7px; line-height:1.7;
+                    <div style="color:var(--text-secondary); font-size:12px;
+                                margin-top:4px; line-height:1.5;
                                 overflow-wrap:anywhere;">
                         {commit_message}
                     </div>
                 </div>
-                <span style="color:{color}; font-size:11px;
-                             font-weight:750; white-space:nowrap;">
-                    ● {escape(label)}
+                <span style="color:{color}; background:{bg}; padding:3px 8px; border-radius:4px;
+                             font-size:11px; font-weight:600; white-space:nowrap;">
+                    {escape(label)}
                 </span>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:14px;
-                        margin-top:12px; color:var(--muted); font-size:10px;">
+                        margin-top:10px; color:var(--text-muted); font-size:11px;">
                 <span>Branch: {branch}</span>
                 <span>Commit: {commit or "N/A"}</span>
                 <span>Event: {event}</span>
                 <span>{escape(timestamp)}</span>
             </div>
-            <div style="margin-top:12px;">
+            <div style="margin-top:8px;">
                 <a href="{run_url}" target="_blank" rel="noopener noreferrer"
-                   style="color:var(--blue); font-size:11px;
+                   style="color:var(--blue); font-size:12px; font-weight:500;
                           text-decoration:none;">
-                    View workflow run ↗
+                    View workflow run
                 </a>
             </div>
         </div>
@@ -186,61 +188,63 @@ def home():
                 min-height: 100vh;
                 display: grid;
                 place-items: center;
-                background: #090b16;
-                color: #f1f5f9;
-                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+                background: linear-gradient(135deg, #e6f0fa 0%, #edf5fc 50%, #e0eaf6 100%);
+                color: #0f172a;
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
                 padding: 24px;
-            }
-
-            .hero {
-                width: 100%;
-                max-width: 680px;
-                padding: 48px;
                 box-sizing: border-box;
-                border: 1px solid #292d49;
-                border-radius: 22px;
-                background: linear-gradient(145deg, #151a33, #0f1222);
             }
 
-            .logo {
-                color: #c4b5fd;
-                font-size: 13px;
-                letter-spacing: 2px;
-                text-transform: uppercase;
+            .card {
+                width: 100%;
+                max-width: 580px;
+                padding: 40px;
+                box-sizing: border-box;
+                border: 1px solid #cbd5e1;
+                border-radius: 8px;
+                background: #ffffff;
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
             }
 
             h1 {
-                margin: 25px 0 14px;
-                font-size: clamp(30px, 5vw, 44px);
-                letter-spacing: -1.5px;
+                margin: 0 0 16px;
+                font-size: 26px;
+                font-weight: 700;
+                color: #0f172a;
+                letter-spacing: -0.5px;
             }
 
             p {
-                color: #9ca8c2;
-                line-height: 1.8;
+                color: #475569;
+                line-height: 1.6;
+                margin: 0 0 24px;
+                font-size: 14px;
             }
 
             .button {
                 display: inline-block;
-                margin-top: 18px;
-                padding: 13px 19px;
-                border-radius: 10px;
-                background: linear-gradient(110deg, #6366f1, #9333ea);
-                color: white;
+                padding: 10px 18px;
+                border-radius: 6px;
+                background: #2563eb;
+                color: #ffffff;
                 text-decoration: none;
-                font-weight: 650;
+                font-weight: 600;
+                font-size: 14px;
+            }
+
+            .button:hover {
+                background: #1d4ed8;
             }
         </style>
     </head>
     <body>
-        <main class="hero">
-            <div class="logo">⚡ AutoDeploy Platform tr01</div>
+        <main class="card">
             <h1>Welcome to AutoDeploy CI/CD Platform !</h1>
             <p>
                 Automated CI/CD, containerized deployments, health monitoring,
                 and deployment failure recovery — powered by AWS and GitHub Actions.
             </p>
-            <a class="button" href="/dashboard">Open Dashboard →</a>
+            <a class="button" href="/dashboard">Open Dashboard</a>
         </main>
     </body>
     </html>
@@ -292,24 +296,12 @@ def get_health_data():
 HEALTH_UI_CSS = """
         /* Shared System Health UI Styles */
         .hero-banner {
-            padding: 32px;
+            padding: 24px;
             border: 1px solid var(--border);
-            border-radius: 18px;
-            background: linear-gradient(145deg, #151a33, #0f1222);
-            position: relative;
-            overflow: hidden;
-            margin-bottom: 28px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-        }
-
-        .hero-banner::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, #4ade80, #22c55e, #3b82f6);
+            border-radius: 8px;
+            background: #ffffff;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
         }
 
         .status-header-row {
@@ -317,227 +309,223 @@ HEALTH_UI_CSS = """
             justify-content: space-between;
             align-items: flex-start;
             flex-wrap: wrap;
-            gap: 20px;
+            gap: 16px;
         }
 
         .status-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 14px;
-            border-radius: 20px;
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
             font-size: 12px;
+            font-weight: 600;
+            color: #15803d;
+            background: #dcfce7;
+            border: 1px solid #bbf7d0;
+        }
+
+        .status-pill.degraded {
+            color: #b91c1c;
+            background: #fee2e2;
+            border: 1px solid #fecaca;
+        }
+
+        .hero-banner h1 {
+            font-size: 20px;
             font-weight: 700;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            color: #86efac;
-            background: rgba(34, 197, 94, 0.12);
-            border: 1px solid rgba(74, 222, 128, 0.25);
+            color: var(--text-primary);
+            margin: 12px 0 6px;
         }
 
-        .pulse-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--green);
-            box-shadow: 0 0 10px var(--green);
-            animation: pulse-green 2s infinite;
-        }
-
-        @keyframes pulse-green {
-            0%, 100% {
-                opacity: 1;
-                transform: scale(1);
-                box-shadow: 0 0 8px rgba(74, 222, 128, 0.7);
-            }
-            50% {
-                opacity: 0.5;
-                transform: scale(1.2);
-                box-shadow: 0 0 16px rgba(74, 222, 128, 0.9);
-            }
+        .hero-banner .subtitle {
+            color: var(--text-secondary);
+            font-size: 13px;
+            line-height: 1.5;
+            margin: 0;
         }
 
         .hero-actions {
             display: flex;
-            gap: 12px;
-            margin-top: 24px;
+            gap: 10px;
+            margin-top: 16px;
             flex-wrap: wrap;
         }
 
         .nav-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 9px 15px;
+            display: inline-block;
+            padding: 8px 14px;
             border: 1px solid var(--border);
-            border-radius: 9px;
-            background: #171a2e;
-            color: #cbd5e1;
+            border-radius: 6px;
+            background: #ffffff;
+            color: var(--text-primary);
             font-size: 12px;
-            font-weight: 600;
-            transition: all 0.2s ease;
+            font-weight: 500;
             text-decoration: none;
+            transition: background 0.15s ease;
         }
 
         .nav-btn:hover {
-            border-color: #818cf8;
-            background: #202442;
-            color: white;
+            background: #f1f5f9;
         }
 
         .nav-btn.primary {
-            background: linear-gradient(110deg, #6366f1, #9333ea);
-            border-color: transparent;
-            color: white;
-            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.25);
+            background: var(--blue);
+            border-color: var(--blue);
+            color: #ffffff;
+            font-weight: 600;
         }
 
         .nav-btn.primary:hover {
-            background: linear-gradient(110deg, #4f46e5, #7e22ce);
+            background: var(--blue-hover);
         }
 
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 18px;
-            margin-bottom: 32px;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            padding: 18px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #ffffff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
         }
 
         .card-top {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
         }
 
         .card-label {
-            color: var(--muted);
+            color: var(--text-muted);
             font-size: 11px;
-            font-weight: 650;
+            font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.8px;
+            letter-spacing: 0.5px;
         }
 
-        .card-icon {
-            display: grid;
-            place-items: center;
-            width: 34px;
-            height: 34px;
-            border-radius: 9px;
-            font-size: 16px;
-        }
-
-        .code-link {
-            display: inline-block;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            color: var(--blue);
-            background: rgba(59, 130, 246, 0.1);
-            padding: 2px 8px;
-            border-radius: 6px;
+        .card-value {
+            margin-top: 10px;
             font-size: 20px;
-            border: 1px solid rgba(59, 130, 246, 0.2);
-            transition: all 0.2s ease;
+            font-weight: 700;
+            color: var(--text-primary);
+            overflow-wrap: anywhere;
+        }
+
+        .card-value.positive {
+            color: var(--green);
+        }
+
+        .card-foot {
+            margin-top: 8px;
+            color: var(--text-muted);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .card-foot a {
+            color: var(--blue);
             text-decoration: none;
         }
 
-        .code-link:hover {
-            background: rgba(59, 130, 246, 0.2);
-            border-color: rgba(59, 130, 246, 0.4);
+        .card-foot a:hover {
+            text-decoration: underline;
+        }
+
+        .code-link {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            color: var(--blue);
+            background: #eff6ff;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 15px;
+            border: 1px solid #bfdbfe;
+            text-decoration: none;
         }
 
         .notice-card {
-            padding: 18px 22px;
-            border: 1px solid rgba(139, 92, 246, 0.2);
-            border-radius: 12px;
-            background: linear-gradient(135deg, rgba(30, 27, 75, 0.4), rgba(15, 23, 42, 0.5));
-            margin-bottom: 28px;
-            display: flex;
-            align-items: flex-start;
-            gap: 16px;
-        }
-
-        .notice-icon {
-            display: grid;
-            place-items: center;
-            width: 32px;
-            height: 32px;
+            padding: 16px 18px;
+            border: 1px solid #bfdbfe;
             border-radius: 8px;
-            background: rgba(139, 92, 246, 0.2);
-            color: #c4b5fd;
-            font-size: 16px;
-            flex-shrink: 0;
-            margin-top: 2px;
+            background: #eff6ff;
+            margin-bottom: 20px;
         }
 
         .notice-title {
-            font-weight: 700;
+            font-weight: 600;
             font-size: 13px;
-            color: #e2e8f0;
+            color: #1e40af;
             margin-bottom: 4px;
         }
 
         .notice-body {
-            color: var(--muted);
+            color: #1e3a8a;
             font-size: 12px;
-            line-height: 1.6;
+            line-height: 1.5;
         }
 
         .section-header {
-            margin: 36px 0 16px;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            flex-wrap: wrap;
-            gap: 10px;
+            margin: 20px 0 10px;
         }
 
         .section-title {
-            font-size: 16px;
-            font-weight: 750;
-            letter-spacing: -0.3px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
         }
 
         .section-sub {
-            color: var(--muted);
+            color: var(--text-muted);
             font-size: 12px;
-            margin-top: 4px;
+            margin-top: 2px;
         }
 
         .badge-verified {
-            color: #86efac;
-            background: rgba(34, 197, 94, 0.12);
-            border: 1px solid rgba(74, 222, 128, 0.25);
+            color: #15803d;
+            background: #dcfce7;
+            border: 1px solid #bbf7d0;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
         }
 
         .badge-unchecked {
-            color: #94a3b8;
-            background: rgba(148, 163, 184, 0.08);
-            border: 1px solid rgba(148, 163, 184, 0.18);
+            color: #475569;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 500;
         }
 
         .comp-name {
-            font-weight: 650;
-            color: #f1f5f9;
+            font-weight: 600;
+            color: var(--text-primary);
             font-size: 13px;
         }
 
         .comp-sub {
-            color: var(--muted);
+            color: var(--text-muted);
             font-size: 11px;
-            margin-top: 3px;
+            margin-top: 2px;
         }
 
         .diagnostic-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 16px;
-            padding: 20px;
+            gap: 12px;
+            padding: 16px;
         }
 
         .diag-item {
-            padding: 14px 18px;
-            background: rgba(9, 11, 22, 0.5);
-            border-radius: 10px;
+            padding: 10px 14px;
+            background: #f8fafc;
+            border-radius: 6px;
             border: 1px solid var(--border);
             display: flex;
             justify-content: space-between;
@@ -545,33 +533,30 @@ HEALTH_UI_CSS = """
         }
 
         .diag-label {
-            color: var(--muted);
+            color: var(--text-muted);
             font-size: 11px;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            font-weight: 600;
         }
 
         .diag-value {
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
             font-size: 12px;
             font-weight: 600;
-            color: #f1f5f9;
+            color: var(--text-primary);
         }
 
-        @media (max-width: 1024px) {
+        @media (max-width: 900px) {
             .stats-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
 
-        @media (max-width: 768px) {
-            .diagnostic-grid {
+        @media (max-width: 600px) {
+            .stats-grid {
                 grid-template-columns: 1fr;
             }
-        }
-
-        @media (max-width: 520px) {
-            .stats-grid {
+            .diagnostic-grid {
                 grid-template-columns: 1fr;
             }
         }
@@ -584,14 +569,13 @@ HEALTH_UI_TEMPLATE = """
     <section class="hero-banner">
         <div class="status-header-row">
             <div>
-                <div class="status-pill">
-                    <span class="pulse-dot"></span>
+                <span class="status-pill {% if not app_healthy %}degraded{% endif %}">
                     {% if app_healthy %}
                     Application Status: Healthy
                     {% else %}
                     Application Status: Degraded
                     {% endif %}
-                </div>
+                </span>
                 <h1>AutoDeploy System Health</h1>
                 <p class="subtitle">
                     Real-time status check and operational verification for the {{ app_name }} Flask web application and service endpoints.
@@ -600,15 +584,9 @@ HEALTH_UI_TEMPLATE = """
         </div>
 
         <div class="hero-actions">
-            <a href="/dashboard" class="nav-btn primary">
-                Open Dashboard →
-            </a>
-            <a href="/health" class="nav-btn">
-                Inspect /health JSON →
-            </a>
-            <a href="/status" class="nav-btn">
-                ↻ Refresh Health Check
-            </a>
+            <a href="/dashboard" class="nav-btn primary">Dashboard</a>
+            <a href="/health" class="nav-btn">Health JSON</a>
+            <a href="/status" class="nav-btn">Refresh Status</a>
         </div>
     </section>
 
@@ -617,7 +595,6 @@ HEALTH_UI_TEMPLATE = """
         <div class="card">
             <div class="card-top">
                 <span class="card-label">Application Status</span>
-                <span class="card-icon icon-green">◉</span>
             </div>
             <div class="card-value {% if app_healthy %}positive{% endif %}">
                 {% if app_healthy %}Healthy{% else %}Unhealthy{% endif %}
@@ -630,7 +607,6 @@ HEALTH_UI_TEMPLATE = """
         <div class="card">
             <div class="card-top">
                 <span class="card-label">Current Version</span>
-                <span class="card-icon icon-purple">⌘</span>
             </div>
             <div class="card-value">v{{ app_version }}</div>
             <div class="card-foot">
@@ -641,22 +617,20 @@ HEALTH_UI_TEMPLATE = """
         <div class="card">
             <div class="card-top">
                 <span class="card-label">Health-Check Endpoint</span>
-                <span class="card-icon icon-blue">♡</span>
             </div>
             <div class="card-value">
                 <a href="/health" class="code-link">/health</a>
             </div>
             <div class="card-foot">
-                <a href="/health">Open raw JSON response →</a>
+                <a href="/health">Open raw JSON response</a>
             </div>
         </div>
 
         <div class="card">
             <div class="card-top">
                 <span class="card-label">Process Start Time</span>
-                <span class="card-icon icon-orange">◷</span>
             </div>
-            <div class="card-value" style="font-size: 15px; font-weight: 650; margin-top: 22px;">
+            <div class="card-value" style="font-size: 14px; font-weight: 600;">
                 {{ process_start_time }}
             </div>
             <div class="card-foot">
@@ -667,21 +641,16 @@ HEALTH_UI_TEMPLATE = """
 
     <!-- Scope Distinction Notice -->
     <div class="notice-card">
-        <div class="notice-icon">ℹ</div>
-        <div>
-            <div class="notice-title">Health Check Scope & Telemetry Notice</div>
-            <div class="notice-body">
-                This status page performs active, real-time verification of the <strong>Flask application process</strong> and its <strong>/health</strong> endpoint. Underlying host infrastructure (Docker container), cloud provider (AWS), and deployment pipelines (GitHub Actions) are external components that are not directly probed by this in-process health check and are transparently marked as <em>Unchecked</em> below to prevent false positive reporting.
-            </div>
+        <div class="notice-title">Health Check Scope Notice</div>
+        <div class="notice-body">
+            This status section performs active, real-time verification of the Flask application process and its /health endpoint. Underlying host infrastructure (Docker container), cloud provider (AWS), and deployment pipelines (GitHub Actions) are external components that are not directly probed by this in-process health check and are marked as Unchecked below.
         </div>
     </div>
 
     <!-- Component Breakdown Section -->
     <div class="section-header">
-        <div>
-            <h2 class="section-title">Component Health & Verification Breakdown</h2>
-            <p class="section-sub">Distinct view separating verified application health from unprobed infrastructure components.</p>
-        </div>
+        <h2 class="section-title">Component Health &amp; Verification Breakdown</h2>
+        <p class="section-sub">Separating verified application health from unprobed infrastructure components.</p>
     </div>
 
     <section class="panel">
@@ -691,22 +660,20 @@ HEALTH_UI_TEMPLATE = """
                     <tr>
                         <th>Component</th>
                         <th>Layer</th>
-                        <th>Verification Status</th>
-                        <th>Health Details</th>
-                        <th>Action / Target</th>
+                        <th>Status</th>
+                        <th>Details</th>
+                        <th>Target</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
                         <td>
                             <div class="comp-name">Flask Application Core</div>
-                            <div class="comp-sub">Web runtime & request handler</div>
+                            <div class="comp-sub">Web runtime and request handler</div>
                         </td>
                         <td>Application</td>
                         <td>
-                            <span class="badge badge-verified">
-                                ● Verified Live
-                            </span>
+                            <span class="badge-verified">Verified Live</span>
                         </td>
                         <td>
                             {% if app_healthy %}
@@ -716,7 +683,7 @@ HEALTH_UI_TEMPLATE = """
                             {% endif %}
                         </td>
                         <td>
-                            <span style="color: var(--green); font-size: 11px;">Active In-Memory</span>
+                            <span style="color: var(--green); font-size: 11px; font-weight: 600;">Active</span>
                         </td>
                     </tr>
 
@@ -727,72 +694,64 @@ HEALTH_UI_TEMPLATE = """
                         </td>
                         <td>API Service</td>
                         <td>
-                            <span class="badge badge-verified">
-                                ● Verified Live
-                            </span>
+                            <span class="badge-verified">Verified Live</span>
                         </td>
                         <td>
-                            HTTP 200 OK returning <code>{"status": "healthy", "version": "{{ app_version }}"}</code>
+                            HTTP 200 OK returning status healthy and version {{ app_version }}
                         </td>
                         <td>
-                            <a href="/health" class="text-link">/health ↗</a>
+                            <a href="/health" style="color: var(--blue); text-decoration: none; font-size: 12px; font-weight: 500;">/health</a>
                         </td>
                     </tr>
 
                     <tr>
                         <td>
                             <div class="comp-name">Docker Container Runtime</div>
-                            <div class="comp-sub">Container isolation & host daemon</div>
+                            <div class="comp-sub">Container isolation and host daemon</div>
                         </td>
                         <td>Host / Container</td>
                         <td>
-                            <span class="badge badge-unchecked">
-                                ○ Unchecked
-                            </span>
+                            <span class="badge-unchecked">Unchecked</span>
                         </td>
                         <td>
-                            Container daemon metrics, resource limits, and cgroups are not probed by this route.
+                            Container daemon metrics and resource limits are not probed by this route.
                         </td>
                         <td>
-                            <span style="color: var(--dim); font-size: 11px;">Not Monitored</span>
+                            <span style="color: var(--text-muted); font-size: 11px;">Not Monitored</span>
                         </td>
                     </tr>
 
                     <tr>
                         <td>
                             <div class="comp-name">AWS Cloud Infrastructure</div>
-                            <div class="comp-sub">EC2 compute & Systems Manager (SSM)</div>
+                            <div class="comp-sub">EC2 compute and Systems Manager</div>
                         </td>
                         <td>Cloud Provider</td>
                         <td>
-                            <span class="badge badge-unchecked">
-                                ○ Unchecked
-                            </span>
+                            <span class="badge-unchecked">Unchecked</span>
                         </td>
                         <td>
-                            Cloud provider instance health and SSM agent status are not queried by this in-process check.
+                            Cloud provider instance health and SSM agent status are not queried by this check.
                         </td>
                         <td>
-                            <span style="color: var(--dim); font-size: 11px;">Not Monitored</span>
+                            <span style="color: var(--text-muted); font-size: 11px;">Not Monitored</span>
                         </td>
                     </tr>
 
                     <tr>
                         <td>
                             <div class="comp-name">GitHub Actions CI/CD</div>
-                            <div class="comp-sub">Automated build, test & deploy pipeline</div>
+                            <div class="comp-sub">Build, test and deploy pipeline</div>
                         </td>
                         <td>CI/CD Pipeline</td>
                         <td>
-                            <span class="badge badge-unchecked">
-                                ○ Unchecked
-                            </span>
+                            <span class="badge-unchecked">Unchecked</span>
                         </td>
                         <td>
-                            CI/CD pipeline runs independently; recent workflow history is available on the dashboard.
+                            CI/CD pipeline runs independently; recent workflow history is available below.
                         </td>
                         <td>
-                            <a href="/dashboard#deployments" class="text-link">View Runs ↗</a>
+                            <a href="#deployments" style="color: var(--blue); text-decoration: none; font-size: 12px; font-weight: 500;">View Runs</a>
                         </td>
                     </tr>
                 </tbody>
@@ -802,17 +761,15 @@ HEALTH_UI_TEMPLATE = """
 
     <!-- Live Diagnostics Panel -->
     <div class="section-header">
-        <div>
-            <h2 class="section-title">Live Diagnostic Details</h2>
-            <p class="section-sub">Telemetry generated during this request.</p>
-        </div>
+        <h2 class="section-title">Live Diagnostic Details</h2>
+        <p class="section-sub">Telemetry generated during this request.</p>
     </div>
 
     <section class="panel">
         <div class="diagnostic-grid">
             <div class="diag-item">
                 <span class="diag-label">Probe Target</span>
-                <span class="diag-value"><a href="/health" class="text-link">/health</a></span>
+                <span class="diag-value"><a href="/health" style="color: var(--blue); text-decoration: none;">/health</a></span>
             </div>
             <div class="diag-item">
                 <span class="diag-label">HTTP Status Code</span>
@@ -852,25 +809,21 @@ STATUS_PAGE_TEMPLATE = """<!DOCTYPE html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#090b16">
     <title>{{ app_name }} | System Health</title>
     <style>
         :root {
-            --bg: #090b16;
-            --sidebar: #0d1020;
-            --panel: #111426;
-            --panel-hover: #191d33;
-            --border: rgba(148, 163, 184, 0.14);
-            --border-hover: rgba(129, 140, 248, 0.3);
-            --text: #f1f5f9;
-            --muted: #929bb5;
-            --dim: #64748b;
-            --blue: #60a5fa;
-            --purple: #a78bfa;
-            --green: #4ade80;
-            --green-glow: rgba(74, 222, 128, 0.35);
-            --red: #f87171;
-            --slate: #94a3b8;
+            --bg-grad: linear-gradient(135deg, #e6f0fa 0%, #edf5fc 50%, #e0eaf6 100%);
+            --card-bg: #ffffff;
+            --border: #cbd5e1;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --blue: #2563eb;
+            --blue-hover: #1d4ed8;
+            --blue-light: #eff6ff;
+            --green: #15803d;
+            --green-bg: #dcfce7;
+            --green-border: #bbf7d0;
         }
 
         * {
@@ -880,195 +833,110 @@ STATUS_PAGE_TEMPLATE = """<!DOCTYPE html>
         }
 
         body {
-            background-color: var(--bg);
-            background-image: 
-                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.15), transparent),
-                radial-gradient(circle at 100% 100%, rgba(168, 85, 247, 0.08), transparent);
-            color: var(--text);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg-grad);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             font-size: 14px;
             line-height: 1.6;
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
+            padding: 24px;
         }
 
-        a {
-            color: inherit;
-            text-decoration: none;
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
         }
 
-        .topbar {
-            height: 70px;
-            padding: 0 36px;
+        .top-nav {
             display: flex;
-            align-items: center;
             justify-content: space-between;
-            border-bottom: 1px solid var(--border);
-            background: rgba(13, 16, 32, 0.85);
-            backdrop-filter: blur(12px);
-            position: sticky;
-            top: 0;
-            z-index: 10;
-        }
-
-        .brand {
-            display: flex;
             align-items: center;
-            gap: 12px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
         }
 
-        .brand-icon {
-            display: grid;
-            place-items: center;
-            width: 38px;
-            height: 38px;
-            flex-shrink: 0;
-            border-radius: 11px;
-            background: linear-gradient(135deg, #6366f1, #a855f7);
-            font-size: 20px;
-            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
-        }
-
-        .brand-name {
+        .brand-title {
             font-size: 18px;
-            font-weight: 750;
-            letter-spacing: -0.5px;
-        }
-
-        .brand-sub {
-            display: block;
-            color: var(--muted);
-            font-size: 9px;
-            letter-spacing: 1.4px;
-            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--text-primary);
         }
 
         .nav-links {
             display: flex;
-            align-items: center;
-            gap: 10px;
+            gap: 12px;
         }
 
-        .container {
-            max-width: 1200px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 36px 24px 60px;
-            flex: 1;
-        }
-
-        .footer {
-            margin-top: 48px;
-            padding: 24px 0;
-            border-top: 1px solid var(--border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 14px;
-            color: #727e9b;
-            font-size: 11px;
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 18px;
-        }
-
-        .footer-links a {
-            color: var(--muted);
-            transition: color 0.2s ease;
-        }
-
-        .footer-links a:hover {
+        .nav-link {
             color: var(--blue);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 13px;
         }
 
-        @media (max-width: 768px) {
-            .topbar {
-                padding: 0 20px;
-            }
-
-            .container {
-                padding: 24px 16px 40px;
-            }
+        .nav-link:hover {
+            text-decoration: underline;
         }
 
-        @media (max-width: 520px) {
-            .topbar {
-                height: auto;
-                padding: 14px 16px;
-                flex-direction: column;
-                gap: 12px;
-                align-items: flex-start;
-            }
+        .panel {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #ffffff;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+        }
 
-            .nav-links {
-                width: 100%;
-                justify-content: space-between;
-            }
+        .table-wrap {
+            overflow-x: auto;
+        }
 
-            .footer {
-                flex-direction: column;
-                align-items: flex-start;
-            }
+        table {
+            width: 100%;
+            min-width: 600px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 12px;
+        }
+
+        th {
+            color: var(--text-muted);
+            background: #f8fafc;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            color: var(--text-secondary);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
         }
 
         __HEALTH_UI_CSS__
     </style>
 </head>
 <body>
-    <header class="topbar">
-        <div class="brand">
-            <div class="brand-icon">⚡</div>
-            <div>
-                <div class="brand-name">{{ app_name }}</div>
-                <span class="brand-sub">System Health Monitor</span>
+    <div class="container">
+        <div class="top-nav">
+            <span class="brand-title">{{ app_name }} System Health</span>
+            <div class="nav-links">
+                <a href="/dashboard" class="nav-link">Dashboard</a>
+                <a href="/health" class="nav-link">Health JSON</a>
+                <a href="/" class="nav-link">Home</a>
             </div>
         </div>
 
-        <nav class="nav-links">
-            <a href="/dashboard" class="nav-btn primary">
-                <span>▦</span> Dashboard
-            </a>
-            <a href="/health" class="nav-btn">
-                <span>♡</span> /health (JSON)
-            </a>
-            <a href="/" class="nav-btn">
-                <span>⌂</span> Home
-            </a>
-        </nav>
-    </header>
-
-    <main class="container">
         {{ health_ui | safe }}
-
-        <!-- Navigation Summary Footer Card -->
-        <div style="margin-top: 32px; padding: 22px; border: 1px solid var(--border); border-radius: 14px; background: linear-gradient(145deg, #14182b, #101323); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
-            <div>
-                <div style="font-weight: 700; font-size: 13px; color: #f1f5f9;">Explore AutoDeploy Navigation</div>
-                <div style="color: var(--muted); font-size: 12px; margin-top: 4px;">Jump to workspace overview, live pipeline records, or application JSON endpoints.</div>
-            </div>
-            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                <a href="/dashboard" class="nav-btn primary">Dashboard →</a>
-                <a href="/health" class="nav-btn">/health JSON</a>
-                <a href="/" class="nav-btn">Home</a>
-            </div>
-        </div>
-
-        <footer class="footer">
-            <div>
-                © AutoDeploy · Continuous Deployment & Monitoring Platform
-            </div>
-            <div class="footer-links">
-                <a href="/dashboard">Dashboard</a>
-                <a href="/status">System Health</a>
-                <a href="/health">Health API</a>
-                <a href="/">Home</a>
-            </div>
-        </footer>
-    </main>
+    </div>
 </body>
 </html>"""
 
@@ -1098,21 +966,24 @@ def dashboard():
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="theme-color" content="#090b16">
+        <meta name="theme-color" content="#e6f0fa">
         <title>AutoDeploy | Dashboard</title>
 
         <style>
             :root {
-                --bg: #090b16;
-                --sidebar: #0d1020;
-                --panel: #111426;
-                --panel-hover: #191d33;
-                --border: rgba(148, 163, 184, 0.14);
-                --text: #f1f5f9;
-                --muted: #929bb5;
-                --blue: #60a5fa;
-                --purple: #a78bfa;
-                --green: #4ade80;
+                --bg-grad: linear-gradient(135deg, #e6f0fa 0%, #edf5fc 50%, #e0eaf6 100%);
+                --sidebar-bg: #ffffff;
+                --panel-bg: #ffffff;
+                --border: #cbd5e1;
+                --text-primary: #0f172a;
+                --text-secondary: #475569;
+                --text-muted: #64748b;
+                --blue: #2563eb;
+                --blue-hover: #1d4ed8;
+                --blue-light: #eff6ff;
+                --green: #15803d;
+                --green-bg: #dcfce7;
+                --green-border: #bbf7d0;
             }
 
             * {
@@ -1125,11 +996,11 @@ def dashboard():
 
             body {
                 margin: 0;
-                background: var(--bg);
-                color: var(--text);
-                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
-                    sans-serif;
+                background: var(--bg-grad);
+                color: var(--text-primary);
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
                 font-size: 14px;
+                min-height: 100vh;
             }
 
             a {
@@ -1140,172 +1011,78 @@ def dashboard():
             .sidebar {
                 position: fixed;
                 inset: 0 auto 0 0;
-                width: 245px;
-                padding: 27px 18px;
+                width: 240px;
+                padding: 24px 16px;
                 display: flex;
                 flex-direction: column;
-                background: var(--sidebar);
+                background: var(--sidebar-bg);
                 border-right: 1px solid var(--border);
                 z-index: 5;
             }
 
             .brand {
-                display: flex;
-                align-items: center;
-                gap: 12px;
-                margin-bottom: 43px;
-                padding: 0 7px;
-            }
-
-            .brand-icon {
-                display: grid;
-                place-items: center;
-                width: 42px;
-                height: 42px;
-                flex-shrink: 0;
-                border-radius: 13px;
-                background: linear-gradient(135deg, #6366f1, #a855f7);
-                font-size: 22px;
-                box-shadow: 0 0 28px rgba(139, 92, 246, .23);
+                display: block;
+                margin-bottom: 28px;
+                padding: 0 8px;
             }
 
             .brand-name {
-                font-size: 19px;
-                font-weight: 750;
-                letter-spacing: -.7px;
+                font-size: 18px;
+                font-weight: 700;
+                color: var(--text-primary);
+                letter-spacing: -0.3px;
             }
 
             .brand-sub {
                 display: block;
-                margin-top: 5px;
-                color: var(--muted);
-                font-size: 9px;
-                letter-spacing: 1.5px;
+                margin-top: 4px;
+                color: var(--text-muted);
+                font-size: 11px;
                 text-transform: uppercase;
+                letter-spacing: 0.5px;
             }
 
             .nav-label {
-                margin: 0 0 12px;
-                padding: 0 12px;
-                color: #737d99;
-                font-size: 10px;
-                font-weight: 750;
-                letter-spacing: 1.5px;
+                margin: 0 0 8px;
+                padding: 0 8px;
+                color: var(--text-muted);
+                font-size: 11px;
+                font-weight: 600;
                 text-transform: uppercase;
+                letter-spacing: 0.5px;
             }
 
             .nav-link {
-                display: flex;
-                align-items: center;
-                gap: 12px;
-                padding: 12px;
-                margin-bottom: 6px;
-                border: 1px solid transparent;
-                border-radius: 10px;
-                color: #a5aec5;
-                transition: .2s ease;
+                display: block;
+                padding: 9px 12px;
+                margin-bottom: 4px;
+                border-radius: 6px;
+                color: var(--text-secondary);
+                font-weight: 500;
+                font-size: 13px;
+                transition: background 0.15s ease, color 0.15s ease;
             }
 
             .nav-link:hover {
-                background: var(--panel-hover);
-                color: white;
+                background: var(--blue-light);
+                color: var(--blue);
             }
 
             .nav-link.active {
-                color: #c4b5fd;
-                background: linear-gradient(
-                    110deg,
-                    rgba(124, 58, 237, .22),
-                    rgba(59, 130, 246, .08)
-                );
-                border-color: rgba(167, 139, 250, .18);
-            }
-
-            .nav-icon {
-                width: 22px;
-                text-align: center;
-                font-size: 17px;
-            }
-
-            .sidebar-bottom {
-                margin-top: auto;
-            }
-
-            .connection {
-                padding: 15px;
-                border: 1px solid var(--border);
-                border-radius: 12px;
-                background: var(--panel);
-            }
-
-            .connection-label {
-                color: var(--muted);
-                font-size: 11px;
-            }
-
-            .connection-status {
-                margin-top: 10px;
-                color: var(--green);
-                font-size: 12px;
-                font-weight: 650;
-            }
-
-            .dot {
-                display: inline-block;
-                width: 7px;
-                height: 7px;
-                margin-right: 7px;
-                border-radius: 50%;
-                background: var(--green);
-                box-shadow: 0 0 10px rgba(74, 222, 128, .5);
+                color: var(--blue);
+                background: var(--blue-light);
+                font-weight: 600;
             }
 
             main {
                 min-height: 100vh;
-                margin-left: 245px;
-            }
-
-            .topbar {
-                height: 74px;
-                padding: 0 36px;
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                border-bottom: 1px solid var(--border);
-                background: rgba(13, 16, 32, .75);
-            }
-
-            .breadcrumb {
-                color: var(--muted);
-            }
-
-            .breadcrumb strong {
-                color: var(--text);
-                font-weight: 550;
-            }
-
-            .profile {
-                display: flex;
-                align-items: center;
-                gap: 10px;
-                color: #cbd5e1;
-                font-size: 12px;
-            }
-
-            .avatar {
-                display: grid;
-                place-items: center;
-                width: 35px;
-                height: 35px;
-                border-radius: 10px;
-                background: linear-gradient(135deg, #4338ca, #9333ea);
-                font-weight: 750;
+                margin-left: 240px;
             }
 
             .content {
-                max-width: 1550px;
-                margin: auto;
-                padding: 36px;
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 32px 36px;
             }
 
             .heading-row {
@@ -1313,161 +1090,76 @@ def dashboard():
                 align-items: flex-start;
                 justify-content: space-between;
                 gap: 20px;
-                margin-bottom: 29px;
+                margin-bottom: 24px;
             }
 
             h1 {
                 margin: 0;
-                font-size: clamp(26px, 3vw, 33px);
-                letter-spacing: -1.2px;
+                font-size: 24px;
+                font-weight: 700;
+                color: var(--text-primary);
+                letter-spacing: -0.5px;
             }
 
             .subtitle {
-                margin-top: 10px;
-                color: var(--muted);
-                line-height: 1.8;
+                margin-top: 6px;
+                color: var(--text-secondary);
+                font-size: 13px;
+                line-height: 1.5;
             }
 
             .button {
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
-                gap: 8px;
-                padding: 12px 16px;
+                padding: 9px 16px;
                 border: 1px solid var(--border);
-                border-radius: 9px;
-                background: #171a2e;
-                color: #e2e8f0;
-                font-weight: 600;
-                white-space: nowrap;
-                transition: .2s ease;
+                border-radius: 6px;
+                background: #ffffff;
+                color: var(--text-primary);
+                font-weight: 500;
+                font-size: 13px;
+                cursor: pointer;
+                text-decoration: none;
+                transition: background 0.15s ease;
             }
 
             .button:hover {
-                border-color: #818cf8;
-                background: #202442;
+                background: #f8fafc;
             }
 
             .button-primary {
                 border: none;
-                background: linear-gradient(110deg, #6366f1, #9333ea);
-                box-shadow: 0 5px 20px rgba(99, 102, 241, .18);
-                color: white;
+                background: var(--blue);
+                color: #ffffff;
             }
 
             .button-primary:hover {
-                background: linear-gradient(110deg, #4f46e5, #7e22ce);
+                background: var(--blue-hover);
             }
 
             .section-label {
-                margin: 31px 0 15px;
-                color: #c4cbe0;
-                font-size: 11px;
-                font-weight: 750;
-                letter-spacing: 1.4px;
-                text-transform: uppercase;
-            }
-
-            .stats {
-                display: grid;
-                grid-template-columns: repeat(4, minmax(0, 1fr));
-                gap: 16px;
-            }
-
-            .card {
-                min-width: 0;
-                padding: 21px;
-                border: 1px solid var(--border);
-                border-radius: 14px;
-                background: linear-gradient(145deg, #14182b, #101323);
-                transition: transform .2s ease, border-color .2s ease;
-            }
-
-            .card:hover {
-                transform: translateY(-2px);
-                border-color: rgba(129, 140, 248, .3);
-            }
-
-            .stat-top {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 10px;
-            }
-
-            .stat-title {
-                color: #a5aec5;
-                font-size: 12px;
-                font-weight: 550;
-            }
-
-            .stat-icon {
-                display: grid;
-                place-items: center;
-                width: 37px;
-                height: 37px;
-                flex-shrink: 0;
-                border-radius: 10px;
-                font-size: 18px;
-            }
-
-            .icon-purple {
-                color: #c4b5fd;
-                background: rgba(139, 92, 246, .14);
-            }
-
-            .icon-blue {
-                color: #93c5fd;
-                background: rgba(59, 130, 246, .14);
-            }
-
-            .icon-green {
-                color: #86efac;
-                background: rgba(34, 197, 94, .13);
-            }
-
-            .icon-orange {
-                color: #fdba74;
-                background: rgba(249, 115, 22, .13);
-            }
-
-            .stat-value {
-                margin-top: 22px;
-                font-size: 26px;
-                font-weight: 750;
-                letter-spacing: -.7px;
-                overflow-wrap: anywhere;
-            }
-
-            .positive {
-                color: var(--green);
-            }
-
-            .stat-foot {
-                margin-top: 12px;
-                color: var(--muted);
-                font-size: 11px;
-                line-height: 1.7;
-            }
-
-            .stat-foot a,
-            .text-link {
-                color: var(--blue);
+                margin: 28px 0 14px;
+                color: var(--text-primary);
+                font-size: 15px;
+                font-weight: 600;
             }
 
             .middle-grid {
                 display: grid;
                 grid-template-columns: minmax(0, 1.4fr) minmax(260px, .85fr);
                 gap: 18px;
-                margin-top: 22px;
+                margin-top: 20px;
             }
 
             .panel {
                 min-width: 0;
-                overflow: hidden;
                 border: 1px solid var(--border);
-                border-radius: 14px;
-                background: var(--panel);
+                border-radius: 8px;
+                background: var(--panel-bg);
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+                overflow: hidden;
+                margin-bottom: 20px;
             }
 
             .panel-head {
@@ -1475,90 +1167,99 @@ def dashboard():
                 align-items: center;
                 justify-content: space-between;
                 gap: 12px;
-                padding: 21px;
+                padding: 16px 20px;
                 border-bottom: 1px solid var(--border);
+                background: #ffffff;
             }
 
             .panel-title {
                 font-size: 14px;
-                font-weight: 700;
+                font-weight: 600;
+                color: var(--text-primary);
             }
 
             .panel-description {
-                margin-top: 6px;
-                color: var(--muted);
-                font-size: 11px;
-                line-height: 1.6;
+                margin-top: 2px;
+                color: var(--text-muted);
+                font-size: 12px;
             }
 
             .badge {
                 display: inline-flex;
                 align-items: center;
-                gap: 6px;
-                padding: 7px 9px;
-                border-radius: 7px;
-                color: #86efac;
-                background: rgba(34, 197, 94, .1);
-                font-size: 10px;
-                font-weight: 750;
+                padding: 3px 8px;
+                border-radius: 4px;
+                color: var(--green);
+                background: var(--green-bg);
+                border: 1px solid var(--green-border);
+                font-size: 11px;
+                font-weight: 600;
                 white-space: nowrap;
             }
 
             .pipeline {
-                padding: 24px 22px;
+                padding: 20px;
             }
 
             .pipeline-step {
                 display: flex;
                 align-items: center;
-                gap: 13px;
-                margin-bottom: 21px;
+                gap: 12px;
+                margin-bottom: 16px;
             }
 
             .pipeline-step:last-of-type {
                 margin-bottom: 0;
             }
 
-            .step-icon {
+            .step-num {
                 display: grid;
                 place-items: center;
-                flex: 0 0 36px;
-                height: 36px;
-                border-radius: 10px;
-                color: #86efac;
-                background: rgba(34, 197, 94, .12);
-                font-size: 16px;
+                flex: 0 0 28px;
+                height: 28px;
+                border-radius: 6px;
+                background: var(--blue-light);
+                color: var(--blue);
+                font-size: 12px;
+                font-weight: 700;
+            }
+
+            .step-info {
+                flex: 1;
             }
 
             .step-title {
-                font-size: 12px;
-                font-weight: 650;
+                font-size: 13px;
+                font-weight: 600;
+                color: var(--text-primary);
             }
 
             .step-sub {
-                margin-top: 5px;
-                color: var(--muted);
-                font-size: 11px;
-                line-height: 1.5;
+                margin-top: 2px;
+                color: var(--text-muted);
+                font-size: 12px;
             }
 
-            .step-check {
-                margin-left: auto;
+            .step-status {
+                font-size: 11px;
+                font-weight: 600;
                 color: var(--green);
-                font-size: 16px;
+                background: var(--green-bg);
+                border: 1px solid var(--green-border);
+                padding: 3px 8px;
+                border-radius: 4px;
             }
 
             .pipeline-note {
-                margin: 23px 0 0;
-                padding-top: 15px;
+                margin: 18px 0 0;
+                padding-top: 14px;
                 border-top: 1px solid var(--border);
-                color: var(--muted);
-                font-size: 10px;
-                line-height: 1.7;
+                color: var(--text-muted);
+                font-size: 11px;
             }
 
             .environment {
-                padding: 14px 22px;
+                padding: 8px 20px;
             }
 
             .environment-row {
@@ -1566,7 +1267,7 @@ def dashboard():
                 align-items: center;
                 justify-content: space-between;
                 gap: 12px;
-                padding: 15px 0;
+                padding: 12px 0;
                 border-bottom: 1px solid var(--border);
             }
 
@@ -1575,92 +1276,31 @@ def dashboard():
             }
 
             .env-name {
-                color: #a5aec5;
-                font-size: 12px;
+                color: var(--text-secondary);
+                font-size: 13px;
             }
 
             .env-value {
                 text-align: right;
-                font-size: 12px;
-                font-weight: 650;
-                overflow-wrap: anywhere;
+                font-size: 13px;
+                font-weight: 600;
+                color: var(--text-primary);
             }
 
-            .table-wrap {
-                overflow-x: auto;
-            }
-
-            table {
-                width: 100%;
-                min-width: 600px;
-                border-collapse: collapse;
-            }
-
-            th, td {
-                padding: 16px 20px;
-                text-align: left;
-                border-bottom: 1px solid var(--border);
-                font-size: 12px;
-            }
-
-            th {
-                color: #8f99b3;
-                background: rgba(8, 11, 24, .25);
-                font-size: 10px;
-                font-weight: 750;
-                letter-spacing: .8px;
-                text-transform: uppercase;
-            }
-
-            td {
-                color: #d3d9e8;
-            }
-
-            tbody tr:last-child td {
-                border-bottom: none;
+            .positive {
+                color: var(--green);
             }
 
             .empty {
-                padding: 30px 20px;
-                color: var(--muted);
+                padding: 32px 20px;
+                color: var(--text-muted);
                 text-align: center;
-                line-height: 1.8;
-            }
-
-            .empty-icon {
-                margin-bottom: 12px;
-                color: var(--purple);
-                font-size: 28px;
+                font-size: 13px;
+                line-height: 1.6;
             }
 
             .empty strong {
-                color: #e2e8f0;
-            }
-
-            .footer {
-                display: flex;
-                justify-content: space-between;
-                flex-wrap: wrap;
-                gap: 12px;
-                margin-top: 31px;
-                padding-top: 20px;
-                border-top: 1px solid var(--border);
-                color: #727e9b;
-                font-size: 11px;
-            }
-
-            @media (max-width: 1150px) {
-                .stats {
-                    grid-template-columns: repeat(2, minmax(0, 1fr));
-                }
-
-                .content {
-                    padding: 27px;
-                }
-
-                .topbar {
-                    padding: 0 27px;
-                }
+                color: var(--text-primary);
             }
 
             @media (max-width: 800px) {
@@ -1673,7 +1313,7 @@ def dashboard():
                 }
 
                 .brand {
-                    margin-bottom: 18px;
+                    margin-bottom: 14px;
                 }
 
                 .sidebar nav {
@@ -1691,21 +1331,12 @@ def dashboard():
                     margin: 0;
                 }
 
-                .sidebar-bottom {
-                    display: none;
-                }
-
                 main {
                     margin-left: 0;
                 }
 
-                .topbar {
-                    height: 58px;
-                    padding: 0 20px;
-                }
-
                 .content {
-                    padding: 25px 18px;
+                    padding: 20px 16px;
                 }
 
                 .middle-grid {
@@ -1714,10 +1345,6 @@ def dashboard():
             }
 
             @media (max-width: 480px) {
-                .stats {
-                    grid-template-columns: 1fr;
-                }
-
                 .heading-row {
                     flex-direction: column;
                 }
@@ -1725,19 +1352,8 @@ def dashboard():
                 .heading-row .button {
                     width: 100%;
                 }
-
-                .profile-label {
-                    display: none;
-                }
-
-                .stat-value {
-                    font-size: 24px;
-                }
-
-                .panel-head {
-                    align-items: flex-start;
-                }
             }
+
             __HEALTH_UI_CSS__
         </style>
     </head>
@@ -1745,68 +1361,31 @@ def dashboard():
     <body>
         <aside class="sidebar">
             <a href="/dashboard" class="brand">
-                <div class="brand-icon">⚡</div>
-                <div>
-                    <div class="brand-name">AutoDeploy</div>
-                    <span class="brand-sub">Deployment platform</span>
-                </div>
+                <div class="brand-name">AutoDeploy</div>
+                <span class="brand-sub">CI/CD Platform</span>
             </a>
 
             <nav>
-                <p class="nav-label">Workspace</p>
-
-                <a href="/dashboard" class="nav-link active">
-                    <span class="nav-icon">▦</span> Overview
-                </a>
-
-                <a href="#pipeline" class="nav-link">
-                    <span class="nav-icon">⇄</span> CI/CD Pipeline
-                </a>
-
-                <a href="#deployments" class="nav-link">
-                    <span class="nav-icon">◷</span> Deployments
-                </a>
-
-                <a href="#health" class="nav-link">
-                    <span class="nav-icon">♡</span> Health Check
-                </a>
+                <p class="nav-label">Navigation</p>
+                <a href="/dashboard" class="nav-link active">Overview</a>
+                <a href="#pipeline" class="nav-link">CI/CD Pipeline</a>
+                <a href="#deployments" class="nav-link">Deployments</a>
+                <a href="#health-overview" class="nav-link">Health Check</a>
             </nav>
-
-            <div class="sidebar-bottom">
-                <div class="connection">
-                    <div class="connection-label">Application connection</div>
-                    <div class="connection-status">
-                        <span class="dot"></span>Application responding
-                    </div>
-                </div>
-            </div>
         </aside>
 
         <main>
-            <header class="topbar">
-                <div class="breadcrumb">
-                    Workspace&nbsp; / &nbsp;<strong>Overview</strong>
-                </div>
-
-                <div class="profile">
-                    <div class="avatar">A</div>
-                    <span class="profile-label">AutoDeploy Admin</span>
-                </div>
-            </header>
-
             <div class="content">
                 <div class="heading-row">
                     <div>
                         <h1>AutoDeploy Dashboard</h1>
                         <p class="subtitle">
                             Monitor your application and deployment environment.
-                            <br>
-                            Welcome back to your deployment workspace.
                         </p>
                     </div>
 
-                    <a class="button button-primary" href="#health">
-                        <span>↻</span> Check application health
+                    <a class="button button-primary" href="#health-overview">
+                        Check application health
                     </a>
                 </div>
 
@@ -1828,52 +1407,43 @@ def dashboard():
 
                         <div class="pipeline">
                             <div class="pipeline-step">
-                                <div class="step-icon">✓</div>
-                                <div>
+                                <div class="step-num">1</div>
+                                <div class="step-info">
                                     <div class="step-title">Source checkout</div>
-                                    <div class="step-sub">
-                                        Retrieve the latest project source
-                                    </div>
+                                    <div class="step-sub">Retrieve the latest project source</div>
                                 </div>
-                                <span class="step-check">✓</span>
+                                <span class="step-status">Configured</span>
                             </div>
 
                             <div class="pipeline-step">
-                                <div class="step-icon">✓</div>
-                                <div>
+                                <div class="step-num">2</div>
+                                <div class="step-info">
                                     <div class="step-title">Automated tests</div>
-                                    <div class="step-sub">
-                                        Run the pytest test suite
-                                    </div>
+                                    <div class="step-sub">Run the pytest test suite</div>
                                 </div>
-                                <span class="step-check">✓</span>
+                                <span class="step-status">Configured</span>
                             </div>
 
                             <div class="pipeline-step">
-                                <div class="step-icon">◇</div>
-                                <div>
+                                <div class="step-num">3</div>
+                                <div class="step-info">
                                     <div class="step-title">Docker build</div>
-                                    <div class="step-sub">
-                                        Build the application image
-                                    </div>
+                                    <div class="step-sub">Build the application image</div>
                                 </div>
-                                <span class="step-check">✓</span>
+                                <span class="step-status">Configured</span>
                             </div>
 
                             <div class="pipeline-step">
-                                <div class="step-icon">⇧</div>
-                                <div>
+                                <div class="step-num">4</div>
+                                <div class="step-info">
                                     <div class="step-title">AWS deployment</div>
-                                    <div class="step-sub">
-                                        Deploy through Systems Manager
-                                    </div>
+                                    <div class="step-sub">Deploy through Systems Manager</div>
                                 </div>
-                                <span class="step-check">✓</span>
+                                <span class="step-status">Configured</span>
                             </div>
 
                             <p class="pipeline-note">
-                                This is a visual overview of configured stages,
-                                not a live status feed for an individual run.
+                                Visual overview of configured stages, not a live status feed for an individual run.
                             </p>
                         </div>
                     </section>
@@ -1927,48 +1497,20 @@ def dashboard():
                 </div>
 
                 <section class="panel">
-    <div class="panel-head">
-        <div>
-            <div class="panel-title">Deployment activity</div>
-            <div class="panel-description">
-                Recent GitHub Actions workflow runs
-            </div>
-        </div>
-        <span class="badge"
-              style="color: #c4b5fd; background: rgba(139,92,246,.12);">
-            GitHub connected
-        </span>
-    </div>
-
-    {%DEPLOYMENT_CONTENT%}
-</section>
-                <section class="panel">
                     <div class="panel-head">
                         <div>
                             <div class="panel-title">Deployment activity</div>
                             <div class="panel-description">
-                                History of application releases
+                                Recent GitHub Actions workflow runs
                             </div>
                         </div>
-                        <span class="badge"
-                              style="color: #c4b5fd; background: rgba(139,92,246,.12);">
-                            Integration pending
+                        <span class="badge" style="color: var(--blue); background: var(--blue-light); border-color: #bfdbfe;">
+                            GitHub connected
                         </span>
                     </div>
 
-                    <div class="empty">
-                        <div class="empty-icon">◷</div>
-                        <strong>No deployment records connected yet</strong>
-                        <br>
-                        Real deployment records will appear here after we
-                        integrate GitHub Actions with persistent history storage.
-                    </div>
+                    {%DEPLOYMENT_CONTENT%}
                 </section>
-
-                <footer class="footer">
-                    <span>© AutoDeploy · CI/CD Deployment Platform</span>
-                    <span>Flask · Docker · GitHub Actions · AWS</span>
-                </footer>
             </div>
         </main>
     </body>
