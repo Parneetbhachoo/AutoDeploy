@@ -141,12 +141,12 @@ def render_deployments(deployments, error=None):
                 <div style="min-width:0; flex:1;">
                     <div style="font-size:13px; font-weight:600; color:var(--text-primary);
                                 overflow-wrap:anywhere;">
-                        {workflow}
+                        {commit_message}
                     </div>
                     <div style="color:var(--text-secondary); font-size:12px;
                                 margin-top:4px; line-height:1.5;
                                 overflow-wrap:anywhere;">
-                        {commit_message}
+                        {workflow}
                     </div>
                 </div>
                 <span style="color:{color}; background:{bg}; padding:3px 8px; border-radius:4px;
