@@ -75,7 +75,7 @@ def render_deployments(deployments, error=None):
         return """
         <div class="empty">
             <div class="empty-icon">⚠</div>
-            <strong>Deployment history unavailable</strong>
+            <strong>Deployment history unavailable, testing</strong>
             <br>
             GitHub Actions data could not be loaded.
             Please try again later.
