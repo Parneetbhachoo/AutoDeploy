@@ -485,7 +485,7 @@ HEALTH_UI_TEMPLATE = """
                     Application Status: Degraded
                     {% endif %}
                 </span>
-                <h1>AutoDeploy System health</h1>
+                <h1>AutoDeploy System Health</h1>
                 <p class="subtitle">
                     Real-time status check and operational verification for the {{ app_name }} Flask web application and service endpoints.
                 </p>
