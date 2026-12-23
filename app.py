@@ -239,7 +239,7 @@ def home():
     </head>
     <body>
         <main class="card">
-            <h1>Welcome to AutoDeploy CI/CD Platform !</h1>
+            <h1>Welcome to autoDeploy CI/CD Platform !</h1>
             <p>
                 Automated CI/CD, containerized deployments, health monitoring,
                 and deployment failure recovery — powered by AWS and GitHub Actions.
@@ -1161,7 +1161,7 @@ def dashboard():
             <div class="content">
                 <div class="heading-row">
                     <div>
-                        <h1>AutoDeploy dashboard</h1>
+                        <h1>AutoDeploy Dashboard</h1>
                         <p class="subtitle">
                             Monitor your application and deployment environment.
                         </p>
