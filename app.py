@@ -1144,7 +1144,7 @@ def dashboard():
     <body>
         <aside class="sidebar">
             <a href="/dashboard" class="brand">
-                <div class="brand-name">autoDeploy</div>
+                <div class="brand-name">AutoDeploy</div>
                 <span class="brand-sub">CI/CD Platform</span>
             </a>
 
