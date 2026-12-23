@@ -1161,7 +1161,7 @@ def dashboard():
             <div class="content">
                 <div class="heading-row">
                     <div>
-                        <h1>autoDeploy Dashboard</h1>
+                        <h1>AutoDeploy Dashboard</h1>
                         <p class="subtitle">
                             Monitor your application and deployment environment.
                         </p>
